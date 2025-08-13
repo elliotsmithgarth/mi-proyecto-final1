@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .cart-container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+        }
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+        .cart-info {
+            flex: 1;
+            margin-left: 15px;
+        }
+        .cart-info h3 {
+            margin: 0;
+            color: #555;
+        }
+        .cart-info p {
+            margin: 3px 0;
+            color: #555;
+        }
+        .remove-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .remove-btn:hover {
+            background: #cc0000;
+        }
+        .total {
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .empty-cart {
+            text-align: center;
+            font-size: 18px;
+            color: #777;
+            margin-top: 40px;
+        }
+        .checkout-btn {
+            display: block;
+            margin-left: auto;
+            margin-top: 15px;
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            max-width: 200px;
+            border: none;
+            cursor: pointer;
+        }
+        .checkout-btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        <img src="imagenes/raaspollo.png" class="logo" alt="Raas Logo">
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="opcionesdecomida.html">Menú</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="registrarme.html">Registrarse</a></li>
+        <li>
+            <a href="carrito.html" class="cart-link active">
+                🛒 Carrito <span id="cart-count">0</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<h1>Tu Carrito</h1>
+
+<div class="cart-container" id="cart-container">
+    <p class="empty-cart">Cargando carrito...</p>
+</div>
+
+<script>
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let container = document.getElementById('cart-container');
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML = '<p class="empty-cart">Tu carrito está vacío 🛒</p>';
+        updateCartCount();
+        return;
+    }
+
+    let total = 0;
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        let productHTML = `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="cart-info">
+                    <h3>${item.name}</h3>
+                    <p>₡${item.price}</p>
+                </div>
+                <button class="remove-btn" onclick="removeItem(${index})">Eliminar</button>
+            </div>
+        `;
+        container.innerHTML += productHTML;
+    });
+
+    container.innerHTML += `<p class="total">Total: ₡${total}</p>`;
+    container.innerHTML += `<button onclick="finalizarCompra()" class="checkout-btn">Finalizar Compra</button>`;
+
+    updateCartCount();
+}
+
+function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    loadCart();
+}
+
+function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.getElementById('cart-count').textContent = cart.length;
+}
+
+function finalizarCompra() {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    if (cart.length === 0) {
+        alert("Tu carrito está vacío");
+        return;
+    }
+
+    fetch('guardar_compra.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ cart: cart })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === "success") {
+            alert("Compra realizada con éxito 🛒");
+            localStorage.removeItem('cart');
+            loadCart();
+        } else {
+            alert("Error: " + data.message);
+        }
+    })
+    .catch(error => {
+        alert("Error en la conexión: " + error);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', loadCart);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raas App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Menú de navegación -->
+<nav class="navbar">
+  <img src="/imagenes/raaspollo.png" class="logo" alt="Raas Logo">
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="registrarme.html">Registrarse</a></li>
+    <li><a href="opcionesdecomida.html">Menú</a></li>
+    <!-- Botón Carrito -->
+    <li>
+      <a href="carrito." class="cart-link">
+        🛒 Carrito <span id="cart-count">0</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+  <div class="screen" style="margin-top: 80px">
+    <!-- HERO DE PANTALLA COMPLETA -->
+<section class="hero">
+  <div class="hero-content">
+    <img src="/imagenes/raaspollo.png" alt="Raas Logo" class="hero-logo">
+    <h1>Bienvenido a Raas App</h1>
+    <p>El mejor pollo, siempre fresco y lleno de sabor.</p>
+  </div>
+</section>
+
+
+    <!-- SOBRE NOSOTROS -->
+<section class="about-section">
+  <div class="info-box">
+    <h2>Sobre Nosotros</h2>
+    <p>
+      En Raas App nos apasiona el sabor auténtico del buen pollo. Desde nuestros inicios, hemos trabajado para ofrecer recetas únicas, preparadas con ingredientes frescos y de la más alta calidad. Nuestro compromiso es brindar una experiencia culinaria que combine tradición, innovación y un servicio de primera.
+
+Nos enorgullece ser parte de tus momentos especiales, ya sea en familia, con amigos o en solitario, siempre con el toque inconfundible de Raas App. 
+    </p>
+  </div>
+  <div class="info-box">
+    <h2>Nuestra Misión</h2>
+    <p>
+      Nuestra misión es llevar a cada mesa el mejor pollo, fresco y lleno de sabor, manteniendo un equilibrio entre calidad, precio y atención al cliente. Queremos ser más que un restaurante: buscamos crear sonrisas, compartir momentos y dejar huella en el corazón de nuestros clientes a través de cada bocado.
+    </p>
+  </div>
+</section>
+
+
+    <!-- MENU -->
+    <div id="menu" class="view container" style="display: none;">
+      <div class="menu-title">Raas Menu</div>
+      <div class="food-options">
+        <img class="food-img" src="imagenes/bbqchichen.png" alt="BBQ" width="84" height="96" />
+        <img class="food-img" src="imagenes/friedpollo.png" alt="Fried" width="84" height="96" />
+        <img class="food-img" src="imagenes/roastedchiken.png" alt="Roasted" width="84" height="96" />
+        <img class="food-img" src="imagenes/soupchiken.png" alt="Soup" width="84" height="96" />
+      </div>
+      <div class="offer">🔥 25% OFF</div>
+    </div>
+
+    <!-- CART -->
+    <div id="cart" class="view container" style="display: none;">
+      <img src="imagenes/raaspollo.png" class="logo" alt="RaasLogo" />
+      <img src="imagenes/roastedchiken.png" class="dish-img" alt="Food" />
+      <div class="options-row">
+        <div class="option-box" title="Delivery"></div>
+        <div class="option-box" title="Refound"></div>
+        <div class="free-plate">Free plate</div>
+      </div>
+      <div class="dish-info">
+        Nombre del plato<br>
+        ₡4,500<br>
+        Free plate
+      </div>
+      <div class="add-to-cart" id="addBtn">ADD TO CART</div>
+      <div class="add-to-cart"><a href="#menu" style="text-decoration:none;color:white;">Back</a></div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="success" class="view container" style="display: none;">
+      <img src="imagenes/raaspollo.png" class="logo" alt="Raas Logo" />
+      <div class="offer">🎉 ¡Agregado con éxito!</div>
+      <div class="add-to-cart"><a href="#menu" style="text-decoration:none;color:white;">Volver al menú</a></div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = this.getAttribute('href').substring(1);
+        document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+        document.getElementById(target).style.display = 'flex';
+      });
+    });
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+      document.getElementById("success").style.display = 'flex';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-body">
+  <!-- Menú de navegación -->
+<nav class="navbar">
+  <img src="/imagenes/raaspollo.png" class="logo" alt="Raas Logo">
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="registrarme.html">Registrarse</a></li>
+    <li><a href="opcionesdecomida.html">Menú</a></li>
+    <!-- Botón Carrito -->
+    <li>
+      <a href="carrito.html" class="cart-link">
+        🛒 Carrito <span id="cart-count">0</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+  <form action="registrar.php" method="POST" class="container login-container" style="margin-top: 80px;">
+    <img class="logo login-logo" src="/imagenes/raaspollo.png" alt="Logo" />
+
+    <div class="field-label">Nombre</div>
+    <input name="nombre" class="input-box" type="text" placeholder="Tu nombre completo" required />
+
+    <div class="field-label">Correo</div>
+    <input name="correo" class="input-box" type="email" placeholder="correo@ejemplo.com" required />
+
+    <div class="field-label">Contraseña</div>
+    <input name="contrasena" class="input-box" type="password" placeholder="********" required />
+
+    <button type="submit" class="login-btn">Registrarme</button>
+
+    <div class="extra">
+      <span>¿Ya tienes cuenta?</span>
+      <a class="registrarme" href="login.html">Iniciar sesión</a>
+    </div>
+  </form>
+</body>
+
+</html>

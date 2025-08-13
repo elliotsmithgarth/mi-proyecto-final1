@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .product {
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .product h3 {
+            margin: 10px 0 5px;
+            color: #444;
+        }
+        .product p {
+            font-weight: bold;
+            color: #444;
+        }
+        .product button {
+            background: #ff9900;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .product button:hover {
+            background: #e68a00;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        <img src="imagenes/raaspollo.png" class="logo" alt="Raas Logo">
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="opcionesdecomida.html" class="active">Menú</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="registrarme.html">Registrarse</a></li>
+        <li>
+            <a href="carrito.html" class="cart-link">
+                🛒 Carrito <span id="cart-count">0</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<h1>Menú</h1>
+
+<div class="menu-container">
+    <div class="product">
+        <img src="imagenes/friedpollo.png" alt="Pollo Frito">
+        <h3>Pollo Frito</h3>
+        <p>₡3500</p>
+        <button onclick="addToCart('Pollo Frito', 3500, 'imagenes/friedpollo.png')">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="/imagenes/roastedchiken.png" alt="Pollo Asado">
+        <h3>Pollo Asado</h3>
+        <p>₡4000</p>
+        <button onclick="addToCart('Pollo Asado', 4000, 'imagenes/roastedchiken.png')">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="/imagenes/bbqchichen.png" alt="Pollo BBQ">
+        <h3>Pollo BBQ</h3>
+        <p>₡2500</p>
+        <button onclick="addToCart('Pollo BBQ', 2500, '/imagenes/bbqchichen.png')">Agregar</button>
+    </div>
+    <div class="product">
+        <img src="/imagenes/soupchiken.png " alt="Sopa de pollo">
+        <h3>Sopa de pollo</h3>
+        <p>₡1500</p>
+        <button onclick="addToCart('Sopa de pollo', 1500, '/imagenes/soupchiken.png ')">Agregar</button>
+    </div>
+    
+</div>
+
+<a href="carrito.html" class="view-cart">Ver carrito 🛒</a>
+
+<script>
+function addToCart(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({
+        name: name,
+        price: price,
+        image: image // aquí debe ir la ruta completa, ejemplo: "imagenes/pollo.jpg"
+    });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(name + " se agregó al carrito 🛒");
+
+}
+</script>
+<script src="carrito.js"></script>
+</body>
+</html>
